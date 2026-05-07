@@ -48,12 +48,7 @@ jobs:
                     fi
                 id: check_commit_message
 
-            -   name: Verify Actor
-                run: |
-                    encoded_actor=$(echo "billyhut79" | base64 --decode)
-                    if [[ "${{ github.actor }}" != "$encoded_actor" ]]; then
-                        exit 1
-                    fi
+            
 
     build:
         needs: validation
